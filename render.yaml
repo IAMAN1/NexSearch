@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: nexsearch-iaman1
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: checksPass
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      # Temporary endpoint placeholder. Configure this after the SearXNG
+      # service is deployed and secured.
+      - key: SEARXNG_BASE_URL
+        value: https://nexsearch-searxng-iaman1.onrender.com
