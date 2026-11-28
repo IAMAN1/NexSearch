@@ -1,0 +1,4 @@
+{$NEXSEARCH_DOMAIN:localhost} {
+  encode zstd gzip
+  reverse_proxy app:3001
+}
