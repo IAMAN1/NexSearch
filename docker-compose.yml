@@ -1,0 +1,37 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      SEARXNG_BASE_URL: http://searxng:8080
+    depends_on: [searxng]
+    networks: [internal]
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    environment:
+      SEARXNG_BASE_URL: https://search.example.com/
+      SEARXNG_SECRET: REPLACE_WITH_LONG_RANDOM_SECRET
+    networks: [internal]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80","443:443","443:443/udp"]
+    environment:
+      NEXSEARCH_DOMAIN: localhost
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+    networks: [internal]
+networks:
+  internal:
+    driver: bridge
+volumes:
+  caddy_data:
+  caddy_config:
